@@ -1,0 +1,18 @@
+[Unit]
+Description=Jarvis: private Telegram bot (approval flow)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Install:  cp starter/systemd/telegram-bot.service ~/.config/systemd/user/
+#           systemctl --user daemon-reload && systemctl --user enable --now telegram-bot
+#           loginctl enable-linger "$USER"
+WorkingDirectory=%h/build-your-own-jarvis
+ExecStart=%h/build-your-own-jarvis/.venv/bin/python starter/telegram_bot/bot.py
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Jarvis: run the news digest every morning
+
+[Timer]
+# Server time. Check yours with: timedatectl   (set it: sudo timedatectl set-timezone Asia/Kolkata)
+OnCalendar=*-*-* 07:30:00
+RandomizedDelaySec=300
+Persistent=true
+
+[Install]
+WantedBy=timers.target

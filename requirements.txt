@@ -1,0 +1,4 @@
+# The server-side starter kit uses only the Python standard library.
+# This is just for running the tests:
+pytest>=8.0
+# Voice (laptop only) has its own list: starter/voice/requirements.txt

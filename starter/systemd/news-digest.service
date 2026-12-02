@@ -1,0 +1,14 @@
+[Unit]
+Description=Jarvis: daily AI news digest
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Change this if your repo is not in ~/build-your-own-jarvis
+WorkingDirectory=%h/build-your-own-jarvis
+ExecStart=%h/build-your-own-jarvis/.venv/bin/python starter/agents/news_digest.py
+TimeoutStartSec=300
+# Light sandboxing (user services): no new privileges, private /tmp
+NoNewPrivileges=true
+PrivateTmp=true
