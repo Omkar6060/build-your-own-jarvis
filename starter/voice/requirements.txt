@@ -1,2 +1,2 @@
-faster-whisper>=1.0.3
+faster-whisper>=1.2.1
 edge-tts>=7.0.0
